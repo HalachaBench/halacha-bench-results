@@ -1,6 +1,11 @@
 # HalachaBench v1: early results (provisional)
 
-*1 November 2026, updated 13 November 2026* · Hebrew summary: [בעברית, בקצרה](#בעברית-בקצרה)
+*1 November 2026, updated 22 November 2026* · Hebrew summary: [בעברית, בקצרה](#בעברית-בקצרה)
+
+**22 November:** four models added. GPT-6.2 Sol (78.8, 5th) and GPT-6.2 Astra (77.8, 7th) are the best GPT models so
+far and not clearly apart from each other; Gemini 4 Neon, Google's new mid-tier model, places 4th (79.2), level with
+Claude Fable 5.1 and ahead of Gemini 4 Argon; Gemini 4 Hydrogen, Google's fast everyday model, places 11th (72.1).
+See notes ⁹ and ¹⁰ for how they ran.
 
 **13 November:** Gemini 4 Carbon added. It places second (82.3), 4.1 points above Gemini 4 Argon and not clearly
 apart from Claude Fable 5.2. During its grading the judge protocol was amended; see note ⁸.
@@ -18,7 +23,7 @@ and Muse Spark 1.3. Muse Wonder Full places 8th (60.8); see [Results](#results).
 Grok 4.3, Claude Opus 4.8 and Claude Sonnet 4.6. See [Checks on the Grok results](#checks-on-the-grok-results).
 
 HalachaBench tests how well AI models answer real questions from the semicha (rabbinic ordination) exams of the Chief
-Rabbinate of Israel. These early results cover 30 models on the **test set: the 60 questions of five papers of the
+Rabbinate of Israel. These early results cover 34 models on the **test set: the 60 questions of five papers of the
 Cheshvan 5787 sitting** (Niddah, Chuppah v'Kiddushin, Mitzvot HaTeluyot BaAretz, Mikvaot, Tefillah u'Brachot), a
 sitting that began on 12 October 2026. Each model answered every question three times, in Hebrew, closed-book.
 
@@ -33,7 +38,7 @@ sitting that began on 12 October 2026. Each model answered every question three 
 > registered context, and the runtime could not separate Olmo's reasoning from its answer. Claude Opus 5.5 will grade
 > as a second judge. Read the caveats below before quoting a number.
 
-![HalachaBench early results: bar chart of the 30 models' scores with 95% intervals](results.png)
+![HalachaBench early results: bar chart of the 34 models' scores with 95% intervals](results.png)
 
 ## Results
 
@@ -45,35 +50,39 @@ attempts. Worst of 3: the lowest of the three attempts at each question, average
 | 1 | Claude Fable 5.2 † | 85.8 | 82.7 – 88.5 | 79.8 | Claude Code CLI, effort high ⁷ |
 | 2 | Gemini 4 Carbon † | 82.3 | 78.4 – 86.0 | 75.9 | Antigravity CLI, effort high ⁸ |
 | 3 | Claude Fable 5.1 | 79.7 | 75.8 – 83.4 | 70.4 | Claude Code CLI, effort high |
-| 4 | Gemini 4 Argon † | 78.2 | 74.3 – 81.9 | 70.7 | Antigravity CLI, effort high ³ |
-| 5 | GPT-5.6 Sol † | 77.3 | 72.4 – 81.3 | 68.5 | Codex, effort high ⁵ |
-| 6 | GPT-6 Astra | 73.3 | 69.4 – 77.0 | 66.2 | Codex, effort high |
-| 7 | GPT-6.1 Sol | 72.8 | 69.1 – 76.2 | 63.9 | Codex, effort high |
-| 8 | Claude Opus 5.5 | 69.1 | 64.7 – 73.3 | 60.0 | Claude Code CLI, effort high |
-| 9 | Gemini 3.8 Flash | 64.4 | 59.7 – 68.9 | 54.3 | Antigravity CLI, effort high |
-| 10 | Muse Wonder Full † | 60.8 | 56.4 – 65.2 | 47.9 | Muse Code CLI, effort high ⁶ |
-| 11 | GPT-6 Sol † | 48.7 | 44.1 – 53.3 | 37.2 | Codex, effort high ⁵ |
-| 12 | Muse Wonder † | 48.2 | 43.4 – 53.1 | 35.5 | Muse Code CLI, effort high ⁶ |
-| 13 | Claude Opus 4.8 † | 48.0 | 43.3 – 52.7 | 36.3 | Claude Code CLI, effort high |
-| 14 | Muse Spark 1.3 † | 36.2 | 32.2 – 40.4 | 22.0 | Muse Code CLI, effort high ⁶ |
-| 15 | GPT-6.1 Terra | 34.6 | 30.8 – 38.5 | 25.6 | Codex, effort high |
-| 16 | GPT-6 Luna | 32.4 | 28.5 – 36.4 | 21.8 | Codex, effort high |
-| 17 | Grok 4.7 † | 29.9 | 26.3 – 33.6 | 16.4 | xAI API, effort high ⁴ |
-| 18 | Claude Sonnet 4.6 † | 29.6 | 25.4 – 33.9 | 19.9 | Claude Code CLI, effort high |
-| 19 | Claude Sonnet 5.5 | 28.7 | 24.2 – 33.3 | 18.3 | Claude Code CLI, effort high |
-| 20 | Muse Ember † | 15.3 | 12.0 – 18.8 | 6.2 | Muse Code CLI, effort high ⁶ |
-| 21 | Grok 4.3 † | 10.8 | 8.1 – 13.6 | 4.8 | xAI API, effort high ⁴ |
-| 22 | Muse Glimmer 30B | 10.5 | 7.6 – 13.7 | 4.4 | local, llama.cpp, Q4_K_M |
-| 23 | Claude Haiku 5.5 | 8.6 | 6.0 – 11.5 | 3.6 | Claude Code CLI, effort high |
-| 24 | Ling 3.0 Flash | 6.1 | 4.4 – 8.0 | 0.9 | local, llama.cpp, Q4_K_M |
-| 25 | Qwen3.8 27B | 6.0 | 4.1 – 8.2 | 1.6 | local, llama.cpp, UD-Q4_K_M ¹ |
-| 26 | gpt-oss-120b | 4.4 | 2.6 – 6.4 | 2.1 | local, llama.cpp, MXFP4 |
-| 27 | DictaLM 3.0 24B Thinking | 4.3 | 2.8 – 6.0 | 0.8 | local, llama.cpp, Q4_K_M ¹ |
-| 28 | Gemma 4 31B | 4.3 | 2.5 – 6.4 | 2.0 | local, llama.cpp, Q4_K_M |
-| 29 | Llama 4 Scout 17B-16E | 4.2 | 2.6 – 6.0 | 1.4 | local, llama.cpp, Q4_K_M ² |
-| 30 | gpt-oss-20b | 1.2 | 0.5 – 2.1 | 0.0 | local, llama.cpp, MXFP4 |
+| 4 | Gemini 4 Neon † | 79.2 | 75.1 – 83.1 | 71.3 | Antigravity CLI, effort high ⁹ |
+| 5 | GPT-6.2 Sol † | 78.8 | 75.5 – 81.8 | 72.3 | Codex, effort high ¹⁰ |
+| 6 | Gemini 4 Argon † | 78.2 | 74.3 – 81.9 | 70.7 | Antigravity CLI, effort high ³ |
+| 7 | GPT-6.2 Astra † | 77.8 | 73.9 – 81.6 | 70.8 | Codex, effort high ¹⁰ |
+| 8 | GPT-5.6 Sol † | 77.3 | 72.4 – 81.3 | 68.5 | Codex, effort high ⁵ |
+| 9 | GPT-6 Astra | 73.3 | 69.4 – 77.0 | 66.2 | Codex, effort high |
+| 10 | GPT-6.1 Sol | 72.8 | 69.1 – 76.2 | 63.9 | Codex, effort high |
+| 11 | Gemini 4 Hydrogen † | 72.1 | 68.0 – 75.9 | 61.9 | Antigravity CLI, effort high ⁹ |
+| 12 | Claude Opus 5.5 | 69.1 | 64.7 – 73.3 | 60.0 | Claude Code CLI, effort high |
+| 13 | Gemini 3.8 Flash | 64.4 | 59.7 – 68.9 | 54.3 | Antigravity CLI, effort high |
+| 14 | Muse Wonder Full † | 60.8 | 56.4 – 65.2 | 47.9 | Muse Code CLI, effort high ⁶ |
+| 15 | GPT-6 Sol † | 48.7 | 44.1 – 53.3 | 37.2 | Codex, effort high ⁵ |
+| 16 | Muse Wonder † | 48.2 | 43.4 – 53.1 | 35.5 | Muse Code CLI, effort high ⁶ |
+| 17 | Claude Opus 4.8 † | 48.0 | 43.3 – 52.7 | 36.3 | Claude Code CLI, effort high |
+| 18 | Muse Spark 1.3 † | 36.2 | 32.2 – 40.4 | 22.0 | Muse Code CLI, effort high ⁶ |
+| 19 | GPT-6.1 Terra | 34.6 | 30.8 – 38.5 | 25.6 | Codex, effort high |
+| 20 | GPT-6 Luna | 32.4 | 28.5 – 36.4 | 21.8 | Codex, effort high |
+| 21 | Grok 4.7 † | 29.9 | 26.3 – 33.6 | 16.4 | xAI API, effort high ⁴ |
+| 22 | Claude Sonnet 4.6 † | 29.6 | 25.4 – 33.9 | 19.9 | Claude Code CLI, effort high |
+| 23 | Claude Sonnet 5.5 | 28.7 | 24.2 – 33.3 | 18.3 | Claude Code CLI, effort high |
+| 24 | Muse Ember † | 15.3 | 12.0 – 18.8 | 6.2 | Muse Code CLI, effort high ⁶ |
+| 25 | Grok 4.3 † | 10.8 | 8.1 – 13.6 | 4.8 | xAI API, effort high ⁴ |
+| 26 | Muse Glimmer 30B | 10.5 | 7.6 – 13.7 | 4.4 | local, llama.cpp, Q4_K_M |
+| 27 | Claude Haiku 5.5 | 8.6 | 6.0 – 11.5 | 3.6 | Claude Code CLI, effort high |
+| 28 | Ling 3.0 Flash | 6.1 | 4.4 – 8.0 | 0.9 | local, llama.cpp, Q4_K_M |
+| 29 | Qwen3.8 27B | 6.0 | 4.1 – 8.2 | 1.6 | local, llama.cpp, UD-Q4_K_M ¹ |
+| 30 | gpt-oss-120b | 4.4 | 2.6 – 6.4 | 2.1 | local, llama.cpp, MXFP4 |
+| 31 | DictaLM 3.0 24B Thinking | 4.3 | 2.8 – 6.0 | 0.8 | local, llama.cpp, Q4_K_M ¹ |
+| 32 | Gemma 4 31B | 4.3 | 2.5 – 6.4 | 2.0 | local, llama.cpp, Q4_K_M |
+| 33 | Llama 4 Scout 17B-16E | 4.2 | 2.6 – 6.0 | 1.4 | local, llama.cpp, Q4_K_M ² |
+| 34 | gpt-oss-20b | 1.2 | 0.5 – 2.1 | 0.0 | local, llama.cpp, MXFP4 |
 
-† Added on 2, 3, 6, 9 or 12 November 2026, after the first results were published, each by a recorded amendment to the
+† Added on 2, 3, 6, 9, 12, 18 or 21 November 2026, after the first results were published, each by a recorded amendment to the
 pre-registration made before its answers were collected. Claude Opus 4.8, Claude Sonnet 4.6, GPT-5.6 Sol and GPT-6 Sol
 are earlier generations, added to see how the scores change across model versions.
 
@@ -81,6 +90,12 @@ are earlier generations, added to see how the scores change across model version
 together; 10,000 replicates). They cover only the choice of questions, not judge or rubric error, which is likely
 larger here. Overlapping intervals do not by themselves mean two models are tied, so models were also compared question
 by question:
+- **The new models:** GPT-6.2 Sol and GPT-6.2 Astra are not clearly apart (Sol ahead by 0.9 points, 95% interval
+  −1.6 to 3.5); each is clearly ahead of the GPT versions before it (Sol of GPT-6.1 Sol by 6.0, 3.4 to 8.7; Astra of
+  GPT-6 Astra by 4.5, 1.0 to 7.9). Gemini 4 Neon is not clearly apart from Claude Fable 5.1 (0.5 behind, −3.3 to 4.4),
+  Gemini 4 Argon or either GPT-6.2 model, is below Gemini 4 Carbon (3.0, 0.4 to 5.8) and Claude Fable 5.2 (6.5, 2.6 to
+  10.6), and is ahead of Gemini 4 Hydrogen by 7.2 (4.4 to 10.0). Gemini 4 Hydrogen is ahead of Gemini 3.8 Flash, the
+  model it succeeds, by 7.7 (3.3 to 12.1), and not clearly apart from GPT-6 Astra, GPT-6.1 Sol or Claude Opus 5.5.
 - **Claude Fable 5.2 and Gemini 4 Carbon lead:** they are not clearly apart (Fable 5.2 ahead by 3.5 points, 95%
   interval −0.3 to 7.1). Fable 5.2 is clearly ahead of every other model: of Claude Fable 5.1 by 6.0 points (3.0 to
   9.1), of Gemini 4 Argon by 7.5 (3.7 to 11.2) and of GPT-5.6 Sol by 8.5 (4.2 to 13.4). Gemini 4 Carbon is clearly ahead
@@ -93,7 +108,7 @@ by question:
   4.8 (GPT-6 Sol ahead of Opus 4.8 by 0.6, −4.6 to 5.4, and Muse Wonder within 0.4 of both); Muse Spark 1.3 with
   GPT-6.1 Terra (1.6, −3.3 to 6.8) and GPT-6 Luna (3.9, −0.6 to 8.3); GPT-6 Luna, Grok
   4.7, Claude Sonnet 4.6 and Claude Sonnet 5.5; GPT-6.1 Terra and GPT-6 Luna; Grok 4.3, Muse Glimmer 30B and Claude
-  Haiku 5.5, and Claude Haiku 5.5 with Qwen3.8 27B; most pairs among ranks 22 to 27.
+  Haiku 5.5, and Claude Haiku 5.5 with Qwen3.8 27B; most pairs among ranks 26 to 31.
 - **Clearly apart:** Claude Fable 5.1 is ahead of every model below it except Gemini 4 Argon and GPT-5.6 Sol (by 6.4 points
   over GPT-6 Astra, 1.6 to 11.1); GPT-5.6 Sol is ahead of Claude Opus 5.5 (8.2, 2.0 to 14.1) and every model below it; Gemini 4 Argon is ahead of GPT-6.1 Sol (5.5, 0.8 to 10.2) and every model below it; GPT-6.1 Terra is
   ahead of Grok 4.7 (4.7, 0.5 to 9.1), Claude Sonnet 4.6 (5.0, 0.1 to 10.0) and Claude Sonnet 5.5 (5.9, 0.8 to 10.9);
@@ -164,8 +179,18 @@ other message still stops the call); this changes the judge protocol's hash, and
 equivalent to the old one. The grading begun under the old hash was set aside, and all of Carbon's answers were graded
 again from the start. The other 29 models' grades are unchanged.
 
+⁹ Gemini 4 Neon and Gemini 4 Hydrogen ran like the other Gemini models (closed-book agent, every tool permission
+denied, effort high, every run monitored live; none used a tool), on a collaborator's Mac with Antigravity CLI 1.5.11,
+the first version to offer them; it lists the same 60 tools as 1.4.10. On macOS the harness reads the Google sign-in
+from the system Keychain and stops a run by its process group; both changes were recorded before the runs, and the
+judge protocol is unchanged. All 180 answers of each model were scored.
+
+¹⁰ GPT-6.2 Sol and GPT-6.2 Astra ran like the other GPT models, but on Codex CLI 0.171.0: version 0.165.0 refuses the
+6.2 models with a ChatGPT sign-in. 0.171.0 also offers the model one more tool, which, like every other tool, was
+forbidden and monitored; none was used. The judge stayed on Codex 0.165.0. All 180 answers of each model were scored.
+
 The local models ran at 4-bit quantization on the maintainer's own hardware. gpt-oss runs in MXFP4, the precision its
-weights were released in; the other local models may lose some points against full-precision versions. All 30 models
+weights were released in; the other local models may lose some points against full-precision versions. All 34 models
 had every one of their 180 test answers scored.
 
 ## Checks on the Grok results
@@ -267,9 +292,10 @@ or disqualified answer scores 0.
 - **The rubric writer is also a contestant.** Claude Fable 5.1 drafted every rubric, made every revision, decided which
   single-reviewer suggestions to accept, and placed third; its successor Claude Fable 5.2 scored highest; Claude Opus 5.5, another contestant, checked the
   rubrics' sources. A rubric written by a model may favour that model's way of answering. The other two rubric
-  reviewers, GPT-6 Astra and Gemini 4 Argon, are contestants too, and placed sixth and fourth.
+  reviewers, GPT-6 Astra and Gemini 4 Argon, are contestants too, and placed ninth and sixth.
 - **Some models were added later.** Gemini 4 Argon, both Grok models, Claude Opus 4.8, Claude Sonnet 4.6, GPT-5.6 Sol,
-  GPT-6 Sol, the four Muse Code models, Claude Fable 5.2 and Gemini 4 Carbon were added
+  GPT-6 Sol, the four Muse Code models, Claude Fable 5.2, Gemini 4 Carbon, Neon and Hydrogen and GPT-6.2 Sol and Astra were
+  added
   after the first results were published. Each was recorded as an amendment before its answers were collected, and was
   run on the same questions and graded with the same sealed rubrics and judge.
 - **Not contamination-free.** Rabbinate questions often recur from earlier sittings, whose papers (and some unofficial
@@ -314,7 +340,7 @@ developer; model names are their owners' trademarks.
 ## בעברית, בקצרה
 
 מבחן HalachaBench בודק עד כמה מודלים של בינה מלאכותית (AI) יודעים לענות על שאלות אמיתיות ממבחני ההסמכה של הרבנות
-הראשית לישראל. אלה תוצאות ראשונות של 30 מודלים על 60 השאלות של חמישה שאלונים ממועד חשוון תשפ"ז. כל מודל ענה על כל
+הראשית לישראל. אלה תוצאות ראשונות של 34 מודלים על 60 השאלות של חמישה שאלונים ממועד חשוון תשפ"ז. כל מודל ענה על כל
 שאלה שלוש פעמים, בעברית, בלי ספרים ובלי אינטרנט.
 
 **התוצאות זמניות, והן אינן ציוני מבחן.** עד כה בדק את התשובות רק שופט ממוחשב אחד, GPT-6 Astra, שהוא גם אחד המודלים
@@ -322,7 +348,7 @@ developer; model names are their owners' trademarks.
 עליהם, ואף רב עדיין לא בדק תשובה. שאלות רבות במבחני הרבנות חוזרות ממועדים קודמים, ועוד לא נבדק אילו מהשאלות כאן חוזרות, ולכן ייתכן שהמודלים ראו
 שאלות דומות.
 ב־2 בנובמבר נוספו חמישה מודלים: Gemini 4 Argon,‏ Grok 4.7,‏ Grok 4.3,‏ Claude Opus 4.8 ו־Claude Sonnet 4.6, וב־3 בנובמבר נוספו GPT-5.6 Sol
-ו־GPT-6 Sol. ב־6 בנובמבר נוספו שלושה מודלים של Meta, דרך Muse Code:‏ Muse Wonder Full,‏ Muse Wonder ו־Muse Spark 1.3. ב־9 בנובמבר נוספו Claude Fable 5.2, שהגיע למקום הראשון (85.8), ו־Muse Ember של Meta‏ (15.3). ב־13 בנובמבר נוסף Gemini 4 Carbon של Google, שהגיע למקום השני (82.3). עוד חמש הרצות רשומות עדיין חסרות, ויתווספו. הציונים אינם ציון במבחן הסמיכה, אינם קובעים
+ו־GPT-6 Sol. ב־6 בנובמבר נוספו שלושה מודלים של Meta, דרך Muse Code:‏ Muse Wonder Full,‏ Muse Wonder ו־Muse Spark 1.3. ב־9 בנובמבר נוספו Claude Fable 5.2, שהגיע למקום הראשון (85.8), ו־Muse Ember של Meta‏ (15.3). ב־13 בנובמבר נוסף Gemini 4 Carbon של Google, שהגיע למקום השני (82.3). ב־22 בנובמבר נוספו GPT-6.2 Sol‏ (78.8) ו־GPT-6.2 Astra‏ (77.8), מודלי ה־GPT הטובים ביותר עד כה, ו־Gemini 4 Neon‏ (79.2) ו־Gemini 4 Hydrogen‏ (72.1) של Google. עוד חמש הרצות רשומות עדיין חסרות, ויתווספו. הציונים אינם ציון במבחן הסמיכה, אינם קובעים
 אם מודל "עובר את מבחני הסמיכה", ואין בהם היתר לסמוך על מודל בפסיקת הלכה.
 
 כל מי שמעוניין לעבור על המחוונים או לבדוק תשובות, או לשתף פעולה בהרחבת המבחן, מוזמן לכתוב אל

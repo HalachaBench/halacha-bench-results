@@ -1,14 +1,14 @@
 {
  "format": "halachabench-public-results-v1",
  "stage": "interim",
- "createdAt": "2026-11-13T14:40:28.411557+00:00",
+ "createdAt": "2026-11-22T16:55:37.271077+00:00",
  "files": {
   ".gitattributes": "705fd4d6451a31d36b3df7de96f83f30ac976c9b4a6d1e51671d8e2f33e2d0da",
   "commitments.json": "f574a94eaad9561d631e3efa3a342d05e9ba4bfab9d43787f17a386ca8cdff19",
   "criteria.json": "9ac0f46f313a447dff8e24670581b1b4aeff218c706a347c782d17aecffc7f67",
-  "prereg.json": "17860b43693187edfb070557dd1664efdebe170feb49d717fc7914e01751488c",
-  "scores.json": "c6ad5bb9e26828d51ca83bc7ea6654fb94ec4d9977f6fc80bf5640952e9c7de0",
+  "prereg.json": "22bb0adf22d0bd116cd4ccff7401da2357db973dfc2da46439afa6fa313e852d",
+  "scores.json": "9de2edb5f108fb2904e3f0aff59ca7f169f76093e1f8087774fc6af5815d9063",
   "seal-log.jsonl": "6bddcc03fdfbc8bf041bdbac2372dc27981f83297578f637263e05b7b3f1cff4",
-  "withheld.json": "3726d39f96d619821292741ed8901a1e72c7148329332977db6af85ab8b14745"
+  "withheld.json": "0e69aebc6b1aca0b07f418a96467345ae6bb941a745abb6c86036370032a5e21"
  }
 }

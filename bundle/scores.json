@@ -47,6 +47,14 @@
      "mean": 82.290515,
      "answers": 180
     },
+    "gemini-4-hydrogen": {
+     "mean": 72.07323,
+     "answers": 180
+    },
+    "gemini-4-neon": {
+     "mean": 79.245492,
+     "answers": 180
+    },
     "gemma-4-31b": {
      "mean": 4.270288,
      "answers": 180
@@ -73,6 +81,14 @@
     },
     "gpt-6.1-terra": {
      "mean": 34.59603,
+     "answers": 180
+    },
+    "gpt-6.2-astra": {
+     "mean": 77.817954,
+     "answers": 180
+    },
+    "gpt-6.2-sol": {
+     "mean": 78.750903,
      "answers": 180
     },
     "gpt-oss-120b": {
